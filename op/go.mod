@@ -2,11 +2,9 @@ module github.com/sam-atkins/strata/op
 
 go 1.26.2
 
-replace github.com/sam-atkins/strata => ../
-
 require (
 	github.com/1password/onepassword-sdk-go v0.4.0
-	github.com/sam-atkins/strata v0.0.0-20260416193511-6f2c41ea9063
+	github.com/sam-atkins/strata v0.1.0
 )
 
 require (
