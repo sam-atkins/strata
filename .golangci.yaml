@@ -1,0 +1,78 @@
+version: "2"
+run:
+  tests: false
+linters:
+  enable:
+    - cyclop
+    - depguard
+    - errcheck
+    - errname
+    - errorlint
+    - exhaustive
+    - gocritic
+    - gosec
+    - govet
+    - iface
+    - modernize
+    - nestif
+    - nilerr
+    - nilnil
+    - noctx
+    - nolintlint
+    - prealloc
+    - paralleltest
+    - predeclared
+    - revive
+    - sloglint
+    - staticcheck
+    - thelper
+    - unconvert
+    - unparam
+    - unused
+    - usetesting
+    - wastedassign
+    - whitespace
+    - wrapcheck
+    - wsl_v5
+  settings:
+    cyclop:
+      max-complexity: 10
+      package-average: 8.0
+    depguard:
+      rules:
+        op-only:
+          files:
+            - "!**/op/*.go"
+          deny:
+            - pkg: "github.com/1password/onepassword-sdk-go"
+              desc: "1Password SDK must only be imported from the op subpackage"
+    revive:
+      rules:
+        - name: add-constant
+          severity: warning
+          disabled: false
+        - name: argument-limit
+          severity: warning
+          disabled: false
+          exclude: [""]
+          arguments: [5]
+        - name: exported
+          severity: warning
+          disabled: false
+          exclude: [""]
+          arguments:
+            - "check-private-receivers"
+            - "disable-stuttering-check"
+            - "say-repetitive-instead-of-stutters"
+            - "check-public-interface"
+            - "disable-checks-on-constants"
+            - "disable-checks-on-functions"
+            - "disable-checks-on-methods"
+            - "disable-checks-on-types"
+            - "disable-checks-on-variables"
+        - name: unreachable-code
+          severity: warning
+          disabled: false
+          exclude: [""]
+    sloglint:
+      kv-only: true
